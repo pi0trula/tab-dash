@@ -1,3 +1,9 @@
+import { ThemeProvider } from "./theme/ThemeProvider";
+
 export default function App() {
-  return <></>;
+  return (
+    <ThemeProvider defaultTheme="dark">
+      <></>
+    </ThemeProvider>
+  );
 }
