@@ -21,27 +21,29 @@ export default function SearchInput() {
 
   const handleSearch = () => {
     let url = `${searchEngine}${value}`;
-    console.log(url);
+    setValue("");
 
     openInNewTab ? window.open(url, "_blank") : (window.location.href = url);
   };
 
   return (
-    <InputGroup>
-      <InputGroupInput
-        value={value}
-        placeholder="Search..."
-        onChange={(e) => setValue(e.target.value)}
-        onKeyDown={handleKeyDown}
-      />
-      <InputGroupAddon>
-        <Search />
-      </InputGroupAddon>
-      <InputGroupAddon align="inline-end">
-        <InputGroupButton variant="secondary" onClick={handleSearch}>
-          Search
-        </InputGroupButton>
-      </InputGroupAddon>
-    </InputGroup>
+    <div className="w-full h-full flex justify-center p-4">
+      <InputGroup className="w-150 h-12">
+        <InputGroupInput
+          value={value}
+          placeholder="Search..."
+          onChange={(e) => setValue(e.target.value)}
+          onKeyDown={handleKeyDown}
+        />
+        <InputGroupAddon>
+          <Search />
+        </InputGroupAddon>
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton variant="secondary" onClick={handleSearch}>
+            Search
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+    </div>
   );
 }
