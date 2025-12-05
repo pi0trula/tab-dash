@@ -1,20 +1,13 @@
 import { useEffect, useState } from "react";
-
-export interface Config {
-  searchEngine: object;
-}
-
-interface SearchEngine {
-  name: string;
-  url: string;
-}
+import type { Config } from "../types/Config";
+import type { SearchEngine } from "../types/SearchEngine";
 
 export function useSearchConfig() {
   const [searchEngine, setSearchEngine] = useState<string>("");
   const [openInNewTab, setOpenInNewTab] = useState<boolean>(false);
 
   useEffect(() => {
-    async function load() {
+    const load = async () => {
       try {
         const response = await fetch("/config.json", { cache: "no-store" });
 
@@ -22,19 +15,18 @@ export function useSearchConfig() {
           throw new Error("Could not load config.json");
         }
 
-        const json = await response.json();
+        const json: Config = await response.json();
 
-        const config = json.searchEngine;
+        const config: SearchEngine = json.searchEngine;
+
         setSearchEngine(
-          config.engines.find(
-            (e: SearchEngine) => e.name === config.defaultEngine
-          ).url
+          config.engines.find((e) => e.name === config.defaultEngine)!.url
         );
         setOpenInNewTab(config.openInNewTab);
       } catch (err: any) {
         console.error(err.message);
       }
-    }
+    };
 
     load();
   }, []);
