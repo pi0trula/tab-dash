@@ -1,4 +1,4 @@
-import SearchInput from "./components/search/SearchInput";
+import SearchInput from "./components/search/search-input";
 import Segment from "./components/segment/segment";
 import { ThemeProvider } from "./theme/ThemeProvider";
 
