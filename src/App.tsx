@@ -5,8 +5,10 @@ import SegmentsList from "./components/segment/segments-list";
 export default function App() {
   return (
     <ThemeProvider defaultTheme="dark">
-      <SearchInput />
-      <SegmentsList />
+      <div className="h-full flex flex-col justify-center">
+        <SearchInput />
+        <SegmentsList />
+      </div>
     </ThemeProvider>
   );
 }

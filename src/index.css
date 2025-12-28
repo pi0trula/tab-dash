@@ -41,6 +41,14 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+body {
+  height: 100dvh;
+}
+
+#root {
+  height: 100%;
+}
+
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);

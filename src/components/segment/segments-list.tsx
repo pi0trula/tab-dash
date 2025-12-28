@@ -5,7 +5,7 @@ export default function SegmentsList() {
   const { segments } = useSegmentsConfig();
 
   return (
-    <div className="">
+    <div className="pb-4">
       {segments.map((segment, key) => (
         <SegmentView key={key} segment={segment} />
       ))}

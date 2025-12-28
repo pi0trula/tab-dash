@@ -27,7 +27,7 @@ export default function SearchInput() {
   };
 
   return (
-    <div className="w-full h-full flex justify-center pl-4 pr-4 mt-4">
+    <div className="w-full flex justify-center pl-4 pr-4 pt-4">
       <InputGroup className="w-150 h-12">
         <InputGroupInput
           value={value}
