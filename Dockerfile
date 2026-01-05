@@ -15,4 +15,4 @@ FROM caddy:2.11-alpine
 RUN rm -rf /usr/share/caddy/*
 
 COPY Caddyfile /etc/caddy/Caddyfile
-COPY --from=builder /build/dist /srv
+COPY --from=builder /build/dist /app
