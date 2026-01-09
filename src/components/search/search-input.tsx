@@ -6,12 +6,12 @@ import {
   InputGroupInput,
 } from "../ui/input-group";
 import { useState } from "react";
-import { useSearchConfig } from "../../hooks/useSearchConfig";
+import { useConfig } from "@/context/ConfigProvider";
 
 export default function SearchInput() {
   const [value, setValue] = useState("");
 
-  const { searchEngine, openInNewTab } = useSearchConfig();
+  const { searchEngine, openInNewTab } = useConfig();
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {

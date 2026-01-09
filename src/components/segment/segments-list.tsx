@@ -1,8 +1,8 @@
-import { useSegmentsConfig } from "../../hooks/useSegmentsConfig";
+import { useConfig } from "@/context/ConfigProvider";
 import SegmentView from "./segment-view";
 
 export default function SegmentsList() {
-  const { segments } = useSegmentsConfig();
+  const { segments } = useConfig();
 
   return (
     <div className="pb-4">

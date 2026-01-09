@@ -2,6 +2,8 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import App from "./App.tsx";
 import { createBrowserRouter, RouterProvider } from "react-router";
+import { ConfigProvider } from "./context/ConfigProvider.tsx";
+import { ThemeProvider } from "./context/ThemeProvider.tsx";
 
 const router = createBrowserRouter([
   {
@@ -11,5 +13,9 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")!).render(
-  <RouterProvider router={router} />
+  <ThemeProvider defaultTheme="dark">
+    <ConfigProvider>
+      <RouterProvider router={router} />
+    </ConfigProvider>
+  </ThemeProvider>
 );
