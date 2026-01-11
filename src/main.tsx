@@ -13,7 +13,7 @@ const router = createBrowserRouter([
 ]);
 
 createRoot(document.getElementById("root")!).render(
-  <ThemeProvider defaultTheme="dark">
+  <ThemeProvider>
     <ConfigProvider>
       <RouterProvider router={router} />
     </ConfigProvider>

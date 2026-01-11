@@ -1,5 +1,6 @@
 {
   "title": "Tabdash",
+  "theme": "system",
   "searchEngine": {
     "openInNewTab": true,
     "defaultEngine": "google",

@@ -1,7 +1,19 @@
+import { useEffect } from "react";
 import SearchInput from "./components/search/search-input";
 import SegmentsList from "./components/segment/segments-list";
+import { useConfig } from "./context/ConfigProvider";
+import { useTheme } from "./context/ThemeProvider";
 
 export default function App() {
+  const { theme } = useConfig();
+  const { setTheme } = useTheme();
+
+  useEffect(() => {
+    if (!theme) return;
+
+    setTheme(theme);
+  }, [theme]);
+
   return (
     <div className="h-full flex flex-col justify-center">
       <SearchInput />
