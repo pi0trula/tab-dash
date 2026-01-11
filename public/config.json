@@ -1,4 +1,5 @@
 {
+  "title": "Tabdash",
   "searchEngine": {
     "openInNewTab": true,
     "defaultEngine": "google",
@@ -108,22 +109,22 @@
       "cards": [
         {
           "name": "YouTube",
-          "url": "https://www.office.com/",
+          "url": "https://www.youtube.com/",
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/youtube.svg"
         },
         {
           "name": "Netflix",
-          "url": "https://www.office.com/",
+          "url": "hhttps://www.netflix.com/",
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/netflix.svg"
         },
         {
           "name": "HBO Max",
-          "url": "https://www.office.com/",
+          "url": "https://www.hbomax.com/",
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/hbo-max-light.svg"
         },
         {
           "name": "Disney+",
-          "url": "https://www.atlassian.com/software/jira",
+          "url": "hhttps://www.disneyplus.com/",
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/disney-plus-light.svg"
         }
       ]

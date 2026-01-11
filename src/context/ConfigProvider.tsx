@@ -20,6 +20,8 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
         const json: Config = await response.json();
 
         setConfig(json);
+
+        document.title = json.title;
       } catch (err: any) {
         console.error(err.message);
         setErrorMessage(err.message);
