@@ -15,7 +15,7 @@ export default function App() {
   }, [theme]);
 
   return (
-    <div className="h-full flex flex-col justify-center">
+    <div className="min-h-dvh flex flex-col justify-center">
       <SearchInput />
       <SegmentsList />
     </div>
