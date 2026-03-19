@@ -1,14 +1,32 @@
+import { Skeleton } from "@/components/ui/skeleton";
+
 type ConfigLoaderProps = {
   errorMessage: string;
 };
 
 export default function ConfigLoader({ errorMessage }: ConfigLoaderProps) {
+  const skeletons: Array<Array<number>> = [
+    [1, 1],
+    [1, 1, 1],
+    [1, 1],
+  ];
+
   return (
     <div className="w-full h-full flex justify-center items-center">
       {errorMessage.length === 0 ? (
-        <div>Config is loading...</div>
+        <div className="flex flex-col gap-4 items-center">
+          {skeletons.map((row, key) => (
+            <div key={key} className="flex gap-4">
+              {row.map((_, index) => (
+                <Skeleton key={index} className="h-25 w-25" />
+              ))}
+            </div>
+          ))}
+        </div>
       ) : (
-        <div className="text-red-500">{errorMessage}</div>
+        <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold text-red-500">
+          {errorMessage}
+        </code>
       )}
     </div>
   );
