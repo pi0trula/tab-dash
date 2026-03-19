@@ -11,7 +11,7 @@ import { useConfig } from "@/context/ConfigProvider";
 export default function SearchInput() {
   const [value, setValue] = useState("");
 
-  const { searchEngine, openInNewTab } = useConfig();
+  const { searchVisible, searchEngine, openInNewTab } = useConfig();
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -26,7 +26,7 @@ export default function SearchInput() {
     openInNewTab ? window.open(url, "_blank") : (window.location.href = url);
   };
 
-  return (
+  return !searchVisible ? null : (
     <div className="w-full flex justify-center pl-4 pr-4 pt-4">
       <InputGroup className="w-150 h-12">
         <InputGroupInput

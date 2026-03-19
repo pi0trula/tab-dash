@@ -45,6 +45,7 @@ export function useConfig() {
 
   return {
     theme: context.theme,
+    searchVisible: context.searchEngine.visible,
     searchEngine: context.searchEngine.engines.find(
       (e) => e.name === context.searchEngine.defaultEngine
     )!.url,
