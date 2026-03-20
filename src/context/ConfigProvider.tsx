@@ -51,6 +51,11 @@ export function useConfig() {
   const include: Array<string> = searchParams.get("include")?.split(",") || [];
   const exclude: Array<string> = searchParams.get("exclude")?.split(",") || [];
 
+  if (include.length > 0 && exclude.length > 0)
+    throw new Error(
+      "Include and exclude parameters cannot be used at the same time",
+    );
+
   if (include.length > 0)
     filteredSegments = context.segments.filter((segment) =>
       include.includes(segment.title.toLocaleLowerCase()),

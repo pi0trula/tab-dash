@@ -24,9 +24,12 @@ export default function ConfigLoader({ errorMessage }: ConfigLoaderProps) {
           ))}
         </div>
       ) : (
-        <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold text-red-500">
-          {errorMessage}
-        </code>
+        <div className="flex flex-col gap-4 items-center">
+          <h1 className="text-2xl font-bold">Config error</h1>
+          <code className="relative rounded bg-muted px-[0.3rem] py-[0.2rem] font-mono text-sm font-semibold text-red-500">
+            {errorMessage}
+          </code>
+        </div>
       )}
     </div>
   );
