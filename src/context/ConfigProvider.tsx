@@ -1,6 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Config } from "@/types/Config";
 import ConfigLoader from "@/components/config-loader/config-loader";
+import { useSearchParams } from "react-router";
+import type { Segment } from "@/types/Segment";
 
 const ConfigContext = createContext<Config>({} as Config);
 
@@ -42,14 +44,30 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
 
 export function useConfig() {
   const context = useContext(ConfigContext);
+  const [searchParams] = useSearchParams();
+
+  let filteredSegments: Array<Segment> = [];
+
+  const include: Array<string> = searchParams.get("include")?.split(",") || [];
+  const exclude: Array<string> = searchParams.get("exclude")?.split(",") || [];
+
+  if (include.length > 0)
+    filteredSegments = context.segments.filter((segment) =>
+      include.includes(segment.title.toLocaleLowerCase()),
+    );
+
+  if (exclude.length > 0)
+    filteredSegments = context.segments.filter(
+      (segment) => !exclude.includes(segment.title.toLocaleLowerCase()),
+    );
 
   return {
     theme: context.theme,
     searchVisible: context.searchEngine.visible,
     searchEngine: context.searchEngine.engines.find(
-      (e) => e.name === context.searchEngine.defaultEngine
+      (e) => e.name === context.searchEngine.defaultEngine,
     )!.url,
     openInNewTab: context.searchEngine.openInNewTab,
-    segments: context.segments,
+    segments: filteredSegments.length > 0 ? filteredSegments : context.segments,
   };
 }
