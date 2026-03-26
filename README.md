@@ -64,7 +64,7 @@ http://localhost:5173
 
 You can also run TabDash using Docker and Docker Compose.
 
-### 1. Build and start the container
+### 1. Build the image
 
 ```bash
 git clone https://github.com/pi0trula/tab-dash.git
@@ -74,22 +74,22 @@ docker build -t tabdash .
 
 ### 2. Edit docker-compose.yml
 
-Customize the `docker-compose.yml` file according to your preferences. 
+Customize the `docker-compose.yml` file according to your needs. 
 > [!WARNING]
-> Remember to change volumes paths!
+> Make sure to update the volume paths:
 > ```
 > volumes:
 >   - "path/to/config.json:/app/config.json"
 >   - "path/to/icons:/app/icons"
 > ```
 
-### 3. Run
+### 3. Start the container
 
 ```
 docker compose up -d
 ```
 
-### 4. To stop
+### 4. Stop the container
 
 ```
 docker compose down
