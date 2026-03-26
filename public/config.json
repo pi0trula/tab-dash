@@ -2,7 +2,7 @@
   "title": "Tabdash",
   "theme": "system",
   "searchEngine": {
-    "visible": false,
+    "visible": true,
     "openInNewTab": true,
     "defaultEngine": "google",
     "engines": [
