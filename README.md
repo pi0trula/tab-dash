@@ -74,7 +74,14 @@ docker build -t tabdash .
 
 ### 2. Edit docker-compose.yml
 
-Customize the `docker-compose.yml` file according to your preferences. ==Remember== to change `volumes` paths!
+Customize the `docker-compose.yml` file according to your preferences. 
+> [!WARNING]
+> Remember to change volumes paths!
+> ```
+> volumes:
+>   - "path/to/config.json:/app/config.json"
+>   - "path/to/icons:/app/icons"
+> ```
 
 ### 3. Run
 
