@@ -1,0 +1,87 @@
+# TabDash
+
+*TabDash is a minimal and customizable new tab dashboard for your browser, designed to keep your most important links and tools in one place.*
+
+---
+
+## ✨ Features
+
+- 📁 File-based configuration (`.json`)
+- 🔍 Search bar with customizable search engine
+- 🧩 Simple and clean card layout
+- 🔎 Dynamic filtering (include/exclude segments via search params)
+- 🎨 Customizable icons (local files or URLs)
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- React
+- TypeScript
+- Vite
+- [shadcn/ui](https://ui.shadcn.com/)
+- Tailwind CSS
+- React Router
+
+### Tooling / Runtime
+- Docker
+
+---
+
+## 🚀 Getting Started + Development
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/pi0trula/tab-dash.git
+cd tabdash
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Run the app
+
+```bash
+npm run dev
+```
+
+### 4. Open in browser
+
+```
+http://localhost:5173
+```
+
+---
+
+## 🐳 Docker
+
+You can also run TabDash using Docker and Docker Compose.
+
+### 1. Build and start the container
+
+```bash
+git clone https://github.com/pi0trula/tab-dash.git
+cd tabdash
+docker build -t tabdash .
+```
+
+### 2. Edit docker-compose.yml
+
+Customize the `docker-compose.yml` file according to your preferences. ==Remember== to change `volumes` paths!
+
+### 3. Run
+
+```
+docker compose up -d
+```
+
+### 4. To stop
+
+```
+docker compose down
+```
