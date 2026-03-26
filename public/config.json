@@ -1,0 +1,135 @@
+{
+  "title": "Tabdash",
+  "theme": "system",
+  "searchEngine": {
+    "visible": true,
+    "openInNewTab": true,
+    "defaultEngine": "google",
+    "engines": [
+      { "name": "google", "url": "https://www.google.com/search?q=" },
+      { "name": "duckduckgo", "url": "https://duckduckgo.com/?q=" }
+    ]
+  },
+  "segments": [
+    {
+      "title": "Homelab",
+      "cards": [
+        {
+          "name": "Home Assistant",
+          "url": "https://www.home-assistant.io/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/home-assistant.svg"
+        },
+        {
+          "name": "Portainer",
+          "url": "https://www.portainer.io/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/portainer.svg"
+        },
+        {
+          "name": "Proxmox",
+          "url": "https://proxmox.com/en/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/proxmox.svg"
+        },
+        {
+          "name": "Pi-hole",
+          "url": "https://pi-hole.net/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/pi-hole.svg"
+        }
+      ]
+    },
+    {
+      "title": "Personal",
+      "cards": [
+        {
+          "name": "Calendar",
+          "url": "https://workspace.google.com/intl/pl/products/calendar/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/google-calendar.svg"
+        },
+        {
+          "name": "Gmail 1",
+          "url": "https://workspace.google.com/intl/pl/gmail/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/gmail.svg"
+        },
+        {
+          "name": "Gmail 2",
+          "url": "https://workspace.google.com/intl/pl/gmail/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/gmail.svg"
+        },
+        {
+          "name": "Google Drive",
+          "url": "https://workspace.google.com/intl/pl/products/drive/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/google-drive.svg"
+        },
+        {
+          "name": "Nextcloud",
+          "url": "https://nextcloud.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/nextcloud.svg"
+        }
+      ]
+    },
+    {
+      "title": "Work",
+      "cards": [
+        {
+          "name": "SharePoint",
+          "url": "https://www.office.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/microsoft-sharepoint.svg"
+        },
+        {
+          "name": "OneDrive",
+          "url": "https://www.office.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/microsoft-onedrive.svg"
+        },
+        {
+          "name": "Outlook",
+          "url": "https://www.office.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/microsoft-outlook.svg"
+        },
+        {
+          "name": "Jira",
+          "url": "https://www.atlassian.com/software/jira",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/jira.svg"
+        },
+        {
+          "name": "Bitbucket 1",
+          "url": "https://bitbucket.org/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/bitbucket.svg"
+        },
+        {
+          "name": "Bitbucket 2",
+          "url": "https://bitbucket.org/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/bitbucket.svg"
+        },
+        {
+          "name": "Slack",
+          "url": "https://slack.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/slack.svg"
+        }
+      ]
+    },
+    {
+      "title": "Entertainment",
+      "cards": [
+        {
+          "name": "YouTube",
+          "url": "https://www.youtube.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/youtube.svg"
+        },
+        {
+          "name": "Netflix",
+          "url": "hhttps://www.netflix.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/netflix.svg"
+        },
+        {
+          "name": "HBO Max",
+          "url": "https://www.hbomax.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/hbo-max-light.svg"
+        },
+        {
+          "name": "Disney+",
+          "url": "hhttps://www.disneyplus.com/",
+          "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/disney-plus-light.svg"
+        }
+      ]
+    }
+  ]
+}
