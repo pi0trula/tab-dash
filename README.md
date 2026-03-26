@@ -2,6 +2,8 @@
 
 *TabDash is a minimal and customizable new tab dashboard for your browser, designed to keep your most important links and tools in one place.*
 
+![Tabdash preview](docs/preview.png)
+
 ---
 
 ## ✨ Features
