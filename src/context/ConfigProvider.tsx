@@ -1,8 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import type { Config } from "@/types/Config";
 import ConfigLoader from "@/components/config-loader/config-loader";
-import { useSearchParams } from "react-router";
-import type { Segment } from "@/types/Segment";
 
 const ConfigContext = createContext<Config>({} as Config);
 
@@ -43,37 +41,5 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
 }
 
 export function useConfig() {
-  const context = useContext(ConfigContext);
-  const [searchParams] = useSearchParams();
-
-  const parseParam = (name: string): Array<string> =>
-    (searchParams.get(name) ?? "")
-      .split(",")
-      .map((value) => value.trim().toLocaleLowerCase())
-      .filter((value) => value.length > 0);
-
-  const include = parseParam("include");
-  const exclude = parseParam("exclude");
-
-  if (include.length > 0 && exclude.length > 0)
-    throw new Error(
-      "Include and exclude parameters cannot be used at the same time",
-    );
-
-  let segments: Array<Segment> = context.segments;
-
-  if (include.length > 0)
-    segments = context.segments.filter((segment) =>
-      include.includes(segment.title.trim().toLocaleLowerCase()),
-    );
-
-  if (exclude.length > 0)
-    segments = context.segments.filter(
-      (segment) => !exclude.includes(segment.title.trim().toLocaleLowerCase()),
-    );
-
-  return {
-    theme: context.theme,
-    segments,
-  };
+  return useContext(ConfigContext);
 }
