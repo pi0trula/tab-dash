@@ -10,7 +10,6 @@
 
 - 📁 File-based configuration (`.json`)
 - 🧩 Simple and clean card layout
-- 🔎 Dynamic filtering (include/exclude segments via search params)
 - 🎨 Customizable icons (local files or URLs)
 
 ---
@@ -23,7 +22,6 @@
 - Vite
 - [shadcn/ui](https://ui.shadcn.com/)
 - Tailwind CSS
-- React Router
 
 ### Tooling / Runtime
 - Docker
