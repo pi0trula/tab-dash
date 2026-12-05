@@ -12,7 +12,7 @@ export default function ConfigLoader({ errorMessage }: ConfigLoaderProps) {
   ];
 
   return (
-    <div className="w-full h-full flex justify-center items-center">
+    <div className="w-full min-h-dvh flex justify-center items-center">
       {errorMessage.length === 0 ? (
         <div className="flex flex-col gap-4 items-center">
           {skeletons.map((row, key) => (
