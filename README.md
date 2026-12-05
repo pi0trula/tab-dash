@@ -93,3 +93,7 @@ docker compose up -d
 ```
 docker compose down
 ```
+
+## License
+
+[MIT](./LICENSE)
