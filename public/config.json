@@ -1,15 +1,6 @@
 {
   "title": "Tabdash",
   "theme": "system",
-  "searchEngine": {
-    "visible": true,
-    "openInNewTab": true,
-    "defaultEngine": "google",
-    "engines": [
-      { "name": "google", "url": "https://www.google.com/search?q=" },
-      { "name": "duckduckgo", "url": "https://duckduckgo.com/?q=" }
-    ]
-  },
   "segments": [
     {
       "title": "Homelab",

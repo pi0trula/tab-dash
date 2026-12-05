@@ -9,7 +9,6 @@
 ## ✨ Features
 
 - 📁 File-based configuration (`.json`)
-- 🔍 Search bar with customizable search engine
 - 🧩 Simple and clean card layout
 - 🔎 Dynamic filtering (include/exclude segments via search params)
 - 🎨 Customizable icons (local files or URLs)
