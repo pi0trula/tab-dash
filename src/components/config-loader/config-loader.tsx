@@ -1,5 +1,3 @@
-import { Skeleton } from "@/components/ui/skeleton";
-
 type ConfigLoaderProps = {
   errorMessage: string;
 };
@@ -18,7 +16,10 @@ export default function ConfigLoader({ errorMessage }: ConfigLoaderProps) {
           {skeletons.map((row, key) => (
             <div key={key} className="flex gap-4">
               {row.map((_, index) => (
-                <Skeleton key={index} className="h-25 w-25" />
+                <div
+                  key={index}
+                  className="h-25 w-25 animate-pulse rounded-md bg-muted"
+                />
               ))}
             </div>
           ))}
