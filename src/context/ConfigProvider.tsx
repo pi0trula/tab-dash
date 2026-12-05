@@ -46,24 +46,30 @@ export function useConfig() {
   const context = useContext(ConfigContext);
   const [searchParams] = useSearchParams();
 
-  let filteredSegments: Array<Segment> = [];
+  const parseParam = (name: string): Array<string> =>
+    (searchParams.get(name) ?? "")
+      .split(",")
+      .map((value) => value.trim().toLocaleLowerCase())
+      .filter((value) => value.length > 0);
 
-  const include: Array<string> = searchParams.get("include")?.split(",") || [];
-  const exclude: Array<string> = searchParams.get("exclude")?.split(",") || [];
+  const include = parseParam("include");
+  const exclude = parseParam("exclude");
 
   if (include.length > 0 && exclude.length > 0)
     throw new Error(
       "Include and exclude parameters cannot be used at the same time",
     );
 
+  let segments: Array<Segment> = context.segments;
+
   if (include.length > 0)
-    filteredSegments = context.segments.filter((segment) =>
-      include.includes(segment.title.toLocaleLowerCase()),
+    segments = context.segments.filter((segment) =>
+      include.includes(segment.title.trim().toLocaleLowerCase()),
     );
 
   if (exclude.length > 0)
-    filteredSegments = context.segments.filter(
-      (segment) => !exclude.includes(segment.title.toLocaleLowerCase()),
+    segments = context.segments.filter(
+      (segment) => !exclude.includes(segment.title.trim().toLocaleLowerCase()),
     );
 
   return {
@@ -73,6 +79,6 @@ export function useConfig() {
       (e) => e.name === context.searchEngine.defaultEngine,
     )!.url,
     openInNewTab: context.searchEngine.openInNewTab,
-    segments: filteredSegments.length > 0 ? filteredSegments : context.segments,
+    segments,
   };
 }
