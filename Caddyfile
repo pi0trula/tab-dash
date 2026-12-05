@@ -1,7 +1,26 @@
 :80 {
-  root * /app
-  file_server
-  encode gzip zstd
+	root * /app
+	encode zstd gzip
 
-  try_files {path} /index.html
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	@icons path /icons/*
+	header @icons Cache-Control "public, max-age=86400"
+
+	@revalidate not path /assets/* /icons/*
+	header @revalidate Cache-Control "no-cache"
+
+	@spa {
+		not path /assets/* /icons/*
+		not file
+	}
+	rewrite @spa /index.html
+
+	file_server
+
+	handle_errors {
+		header Cache-Control "no-store"
+		respond "{err.status_code} {err.status_text}"
+	}
 }

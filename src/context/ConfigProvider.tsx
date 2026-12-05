@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useState } from "react";
-import type { Config } from "@/types/Config";
 import ConfigLoader from "@/components/config-loader/config-loader";
+import { applyTheme } from "@/lib/theme";
+import type { Config } from "@/types/Config";
+import { createContext, useContext, useEffect, useState } from "react";
 
 const ConfigContext = createContext<Config>({} as Config);
 
@@ -11,7 +12,7 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const load = async () => {
       try {
-        const response = await fetch("/config.json", { cache: "no-store" });
+        const response = await fetch("/config.json");
 
         if (!response.ok) {
           throw new Error("Could not load config.json");
@@ -19,12 +20,14 @@ export function ConfigProvider({ children }: { children: React.ReactNode }) {
 
         const json: Config = await response.json();
 
-        setConfig(json);
-
+        applyTheme(json.theme ?? "system");
         document.title = json.title;
-      } catch (err: any) {
-        console.error(err.message);
-        setErrorMessage(err.message);
+
+        setConfig(json);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : String(err);
+        console.error(message);
+        setErrorMessage(message);
       }
     };
 
