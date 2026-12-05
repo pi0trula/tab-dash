@@ -116,7 +116,7 @@
         },
         {
           "name": "Netflix",
-          "url": "hhttps://www.netflix.com/",
+          "url": "https://www.netflix.com/",
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/netflix.svg"
         },
         {
@@ -126,7 +126,7 @@
         },
         {
           "name": "Disney+",
-          "url": "hhttps://www.disneyplus.com/",
+          "url": "https://www.disneyplus.com/",
           "icon": "https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/disney-plus-light.svg"
         }
       ]
