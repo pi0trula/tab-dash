@@ -122,5 +122,9 @@
         }
       ]
     }
+  ],
+  "profiles": [
+    { "name": "work", "segments": ["Homelab", "Work"] },
+    { "name": "personal", "segments": ["Homelab", "Personal", "Entertainment"] }
   ]
 }

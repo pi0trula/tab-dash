@@ -5,6 +5,7 @@ _TabDash is a minimal and customizable new tab dashboard for your browser, desig
 #### Features
 
 - File-based configuration (`.json`)
+- Show only selected segments via `?profile=name`
 - Customizable icons (local files or URLs)
 - Custom themes in a plain CSS file (`themes.css`), editable without rebuilding
 
