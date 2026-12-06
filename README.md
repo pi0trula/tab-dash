@@ -6,6 +6,7 @@ _TabDash is a minimal and customizable new tab dashboard for your browser, desig
 
 - File-based configuration (`.json`)
 - Show only selected segments via `?profile=name`
+- Quick search palette: `Ctrl+K` (or `/`), fuzzy search, `Enter` to open, `Ctrl+Enter` for a new tab, `Shift+Enter` for a new window
 - Customizable icons (local files or URLs)
 - Custom themes in a plain CSS file (`themes.css`), editable without rebuilding
 
