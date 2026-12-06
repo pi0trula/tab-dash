@@ -1,7 +1,8 @@
-export type Theme = "dark" | "light" | "system";
+export type Theme = string;
 
 // Keep in sync with the inline script in index.html.
 const STORAGE_KEY = "tabdash-theme";
+const VALID_NAME = /^[\w-]+$/;
 
 const media = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -10,7 +11,7 @@ let current: Theme = readStoredTheme();
 function readStoredTheme(): Theme {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "dark" || stored === "light") return stored;
+    if (stored && VALID_NAME.test(stored)) return stored;
   } catch {
     // localStorage unavailable (e.g. privacy mode)
   }
@@ -18,10 +19,9 @@ function readStoredTheme(): Theme {
 }
 
 function render() {
-  const dark = current === "dark" || (current === "system" && media.matches);
-  const root = document.documentElement;
-  root.classList.toggle("dark", dark);
-  root.classList.toggle("light", !dark);
+  const name =
+    current === "system" ? (media.matches ? "dark" : "light") : current;
+  document.documentElement.dataset.theme = name;
 }
 
 media.addEventListener("change", () => {
@@ -29,9 +29,9 @@ media.addEventListener("change", () => {
 });
 
 export function applyTheme(theme: Theme) {
-  current = theme;
+  current = VALID_NAME.test(theme) ? theme : "system";
   try {
-    localStorage.setItem(STORAGE_KEY, theme);
+    localStorage.setItem(STORAGE_KEY, current);
   } catch {
     // ignore
   }

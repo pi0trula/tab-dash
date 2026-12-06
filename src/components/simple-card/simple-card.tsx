@@ -20,7 +20,7 @@ export default function SimpleCard({ card }: { card: Card }) {
   return (
     <a
       href={card.url}
-      className="p-2 w-25 h-25 rounded-xl flex flex-col justify-center items-center gap-2 bg-neutral-200 dark:bg-neutral-800 hover:scale-110 hover:bg-neutral-300 dark:hover:bg-neutral-700 focus-visible:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 transition-[scale,background-color] duration-150"
+      className="p-2 w-25 h-25 rounded-xl border flex flex-col justify-center items-center gap-2 bg-card hover:scale-110 hover:bg-card-hover focus-visible:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring transition-[scale,background-color,border-color] duration-150"
     >
       <div className="w-12 h-12 flex items-center justify-center">
         {iconSrc && (

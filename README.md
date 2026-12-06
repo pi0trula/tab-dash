@@ -11,6 +11,7 @@
 - 📁 File-based configuration (`.json`)
 - 🧩 Simple and clean card layout
 - 🎨 Customizable icons (local files or URLs)
+- 🌈 Custom themes in a plain CSS file (`themes.css`), editable without rebuilding
 
 ---
 
@@ -77,6 +78,7 @@ Customize the `docker-compose.yml` file according to your needs.
 > ```
 > volumes:
 >   - "path/to/config.json:/app/config.json"
+>   - "path/to/themes.css:/app/themes.css"
 >   - "path/to/icons:/app/icons"
 > ```
 

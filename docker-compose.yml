@@ -7,4 +7,5 @@ services:
     restart: unless-stopped
     volumes:
       - "path/to/config.json:/app/config.json"
+      - "path/to/themes.css:/app/themes.css"
       - "path/to/icons:/app/icons"

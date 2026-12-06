@@ -1,0 +1,82 @@
+/*
+ * TabDash themes — edit freely, no rebuild needed.
+ * Select a theme with "theme": "<name>" in config.json
+ * ("system" picks "light" or "dark" based on the OS setting).
+ * To add a theme, copy a block, rename it and change the colors.
+ *
+ * Variables:
+ *   color-scheme  light | dark — native scrollbars and form controls
+ *   --background  page background
+ *   --foreground  default text color (card names, segment titles)
+ *   --card        card background
+ *   --border      border color of a card
+ *   --card-hover  card background on hover
+ *   --ring        keyboard-focus outline around a card
+ *   --muted       loading skeleton cards and the background of error messages
+ */
+
+[data-theme="light"] {
+  color-scheme: light;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(0.922 0 0);
+  --border: oklch(0.8 0 0);
+  --card-hover: oklch(0.87 0 0);
+  --ring: oklch(0.708 0 0);
+  --muted: oklch(0.97 0 0);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.269 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --card-hover: oklch(0.371 0 0);
+  --ring: oklch(0.556 0 0);
+  --muted: oklch(0.269 0 0);
+}
+
+[data-theme="islands"] {
+  color-scheme: dark;
+  --background: #191a1c;
+  --foreground: #eceff4;
+  --card: #2b2c2e;
+  --border: #36373a;
+  --card-hover: #393b41;
+  --ring: #3c74e0;
+  --muted: #1f2024;
+}
+
+[data-theme="latte"] {
+  color-scheme: light;
+  --background: #eff1f5;
+  --foreground: #4c4f69;
+  --card: #e6e9ef;
+  --border: #ccd0da;
+  --card-hover: #dce0e8;
+  --ring: #1e66f5;
+  --muted: #e6e9ef;
+}
+
+[data-theme="gruvbox"] {
+  color-scheme: dark;
+  --background: #282828;
+  --foreground: #ebdbb2;
+  --card: #3c3836;
+  --border: #504945;
+  --card-hover: #504945;
+  --ring: #fabd2f;
+  --muted: #32302f;
+}
+
+[data-theme="solarized"] {
+  color-scheme: light;
+  --background: #fdf6e3;
+  --foreground: #586e75;
+  --card: #eee8d5;
+  --border: #d3cbb7;
+  --card-hover: #e4ddc8;
+  --ring: #268bd2;
+  --muted: #f3ecd8;
+}

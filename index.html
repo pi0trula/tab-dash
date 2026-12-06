@@ -6,6 +6,7 @@
   <link rel="icon" type="image/svg+xml" href="/tabdash.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tabdash</title>
+  <link rel="stylesheet" href="/themes.css" />
   <link rel="preload" href="/config.json" as="fetch" crossorigin />
   <script>
     (function () {
@@ -13,11 +14,13 @@
       try {
         t = localStorage.getItem("tabdash-theme");
       } catch (e) { }
-      var dark =
-        t === "dark" ||
-        (t !== "light" &&
-          window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.classList.add(dark ? "dark" : "light");
+      var name =
+        t && t !== "system" && /^[\w-]+$/.test(t)
+          ? t
+          : window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+      document.documentElement.dataset.theme = name;
     })();
   </script>
 </head>
